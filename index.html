@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Date 💕</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    .couple-pic {
+        position: absolute;
+        object-fit: cover; /* Ensures the image covers the area without distortion */
+        clip-path: url(#heart-clip);
+        -webkit-clip-path: url(#heart-clip); /* For Safari compatibility */
+        filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2));
+        z-index: 1;
+        animation: popIn 0.6s ease-out forwards;
+    }
+    .heart-shape {
+        font-size: 50px;
+        color: #ff4d4d;
+        animation: heartbeat 1s infinite;
+    }
+    @keyframes heartbeat {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+    @keyframes popIn {
+        0% { transform: scale(0); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0">
+  <defs>
+    <clipPath id="heart-clip" clipPathUnits="objectBoundingBox">
+      <path d="M0.5,1 C0.5,1,0,0.7,0,0.3 A0.25,0.25,0,0,1,0.5,0.3 A0.25,0.25,0,0,1,1,0.3 C1,0.7,0.5,1,0.5,1 Z" />
+    </clipPath>
+  </defs>
+</svg>
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>  
+
+<audio id="bgMusic" loop>
+    <source src="assets/libu-libong-buwan.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>Our Date 💕</h1>
+    <p>Pick the date and time for our special day 🌸</p>
+
+    <div id="formSection">
+        <input type="text" id="dateTime">
+        <br>
+        <button onclick="confirmDate()">Confirm Our Date</button>
+    </div>
+
+    <div id="resultSection" class="hidden">
+        <h2>It's a Date! 💖</h2>
+        <p id="chosenDate"></p>
+
+        <iframe 
+            src="https://www.google.com/maps?q=Ninoy+Aquino+Parks+and+Wildlife+Center&output=embed">
+        </iframe>
+
+        <div class="footer">
+            Screenshot this and send it to me 📸💕
+        </div>
+    </div>
+</div>
+
+<script>
+function confirmDate() {
+    const dateInput = document.getElementById("dateTime").value;
+    if (!dateInput) {
+        alert("Please choose a date and time 💕");
+        return;
+    }
+
+    const formattedDate = new Date(dateInput).toLocaleString();
+
+    document.getElementById("chosenDate").innerHTML =
+        "📍 Ninoy Aquino Parks and Wildlife Center<br>🗓️ " + formattedDate;
+
+    document.getElementById("formSection").classList.add("hidden");
+    document.getElementById("resultSection").classList.remove("hidden");
+
+    // Play music
+    document.getElementById("bgMusic").play();
+
+    // Create floating pictures outside the box
+    const pictureSources = ["us.jpg", "us2.jpg"]; // Add your two picture names here
+
+    for (let i = 0; i < 25; i++) {
+        const img = document.createElement("img");
+        // Randomly pick one of the two pictures
+        img.src = pictureSources[Math.floor(Math.random() * pictureSources.length)];
+        img.classList.add("couple-pic");
+        
+        // Random size and position
+        const size = Math.random() * 120 + 50; // Size between 50px and 150px
+        img.style.width = size + "px";
+        img.style.height = size + "px";
+        img.style.left = Math.random() * 85 + "vw";
+        img.style.top = Math.random() * 85 + "vh";
+        img.style.animationDelay = Math.random() * 0.5 + "s"; // Random pop-in delay
+        
+        document.body.appendChild(img);
+    }
+}
+</script>
+
+<script>
+flatpickr("#dateTime", {
+    enableTime: true,
+    dateFormat: "F j, Y h:i K",
+});
+</script>
+
+</body>
+</html>
